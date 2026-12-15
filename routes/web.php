@@ -28,10 +28,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/wisata', [WisataController::class, 'index'])->name('admin.wisata.index');
     Route::get('/admin/wisata/create', [WisataController::class, 'create'])->name('admin.wisata.create');
+    Route::get('/admin/wisata/export-pdf', [WisataController::class, 'exportPdf'])->name('admin.wisata.export-pdf');
     Route::post('/admin/wisata', [WisataController::class, 'store'])->name('admin.wisata.store');
     Route::get('/admin/wisata/{wisata}', [WisataController::class, 'show'])->name('admin.wisata.show');
     Route::get('/admin/wisata/{wisata}/edit', [WisataController::class, 'edit'])->name('admin.wisata.edit');
     Route::put('/admin/wisata/{wisata}', [WisataController::class, 'update'])->name('admin.wisata.update');
     Route::delete('/admin/wisata/{wisata}', [WisataController::class, 'destroy'])->name('admin.wisata.destroy');
-    Route::get('/admin/wisata/export-pdf', [WisataController::class, 'exportPdf'])->name('admin.wisata.export-pdf');
 });
